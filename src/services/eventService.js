@@ -1,14 +1,9 @@
 import { API_ENDPOINTS } from "../constants/apiEndpoints";
 import httpClient from "../config/axios";
+import { validateImageFile } from "../lib/imageValidation";
 import { toFormData } from "../lib/formData";
 
 const EVENT_IMAGE_FIELDS = ["banner", "logo"];
-const ALLOWED_EVENT_IMAGE_TYPES = new Set([
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-]);
-const MAX_EVENT_IMAGE_SIZE_BYTES = 2 * 1024 * 1024;
 
 function getImage(payload, field) {
   return payload instanceof FormData ? payload.get(field) : payload?.[field];
@@ -17,17 +12,7 @@ function getImage(payload, field) {
 function validateEventImages(payload) {
   for (const field of EVENT_IMAGE_FIELDS) {
     const image = getImage(payload, field);
-    if (image === null || image === undefined || image === "") continue;
-    if (
-      typeof Blob === "undefined" ||
-      !(image instanceof Blob) ||
-      !ALLOWED_EVENT_IMAGE_TYPES.has(image.type)
-    ) {
-      throw new Error(`${field} must be a JPEG, PNG, or WebP image.`);
-    }
-    if (image.size > MAX_EVENT_IMAGE_SIZE_BYTES) {
-      throw new Error(`${field} must be 2 MB or smaller.`);
-    }
+    validateImageFile(image, field);
   }
 }
 

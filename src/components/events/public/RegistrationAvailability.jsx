@@ -76,12 +76,12 @@ export function RegistrationAvailability({
 
   return (
     <Alert
-      className="border"
+      className="rounded-xl border p-4"
       style={{
         borderColor:
-          "color-mix(in srgb, var(--event-primary) 24%, transparent)",
+          "color-mix(in srgb, var(--event-primary) 20%, transparent)",
         backgroundColor:
-          "color-mix(in srgb, var(--event-primary) 6%, var(--event-background))",
+          "color-mix(in srgb, var(--event-primary) 5%, var(--event-background))",
         color: "var(--event-text)",
       }}
     >

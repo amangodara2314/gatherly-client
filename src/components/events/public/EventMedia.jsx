@@ -1,28 +1,33 @@
 import { useState } from "react";
 import { ImageIcon, Play } from "lucide-react";
+import { cn } from "cn";
 import { isHttpUrl } from "../../../lib/publicEventUtils";
 
-function GalleryImage({ src, alt }) {
+function GalleryImage({ src, alt, featured = false }) {
   const [failed, setFailed] = useState(false);
 
   return (
     <div
-      className="relative aspect-[4/3] overflow-hidden rounded-xl border"
+      className={cn(
+        "group relative overflow-hidden rounded-xl border",
+        featured ? "aspect-[16/10] lg:col-span-2" : "aspect-[4/3]",
+      )}
       style={{
-        borderColor: "color-mix(in srgb, var(--event-text) 12%, transparent)",
+        borderColor: "color-mix(in srgb, var(--event-text) 10%, transparent)",
         backgroundColor:
           "color-mix(in srgb, var(--event-primary) 8%, var(--event-background))",
       }}
     >
       {failed ? (
-        <div className="flex size-full items-center justify-center opacity-50">
-          <ImageIcon className="size-7" />
+        <div className="flex size-full flex-col items-center justify-center gap-2 opacity-55">
+          <ImageIcon aria-hidden="true" className="size-6" />
+          <span className="text-xs">Image unavailable</span>
         </div>
       ) : (
         <img
           src={src}
           alt={alt}
-          className="size-full object-cover"
+          className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
           loading="lazy"
           onError={() => setFailed(true)}
         />
@@ -38,15 +43,15 @@ export function EventGallery({ urls, eventName }) {
   if (!images.length) return null;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mb-6 max-w-2xl">
+    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <div className="mb-5 max-w-2xl">
         <p
-          className="text-xs font-semibold uppercase tracking-[0.18em]"
+          className="text-xs font-semibold uppercase tracking-[0.16em]"
           style={{ color: "var(--event-primary)" }}
         >
           Gallery
         </p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight">
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
           Moments from {eventName}
         </h2>
       </div>
@@ -56,6 +61,7 @@ export function EventGallery({ urls, eventName }) {
             key={`${url}-${index}`}
             src={url}
             alt={`${eventName} gallery image ${index + 1}`}
+            featured={index === 0 && images.length > 2}
           />
         ))}
       </div>
@@ -110,22 +116,22 @@ export function PromoVideo({ url }) {
   if (!video) return null;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mb-6">
+    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <div className="mb-5">
         <p
-          className="text-xs font-semibold uppercase tracking-[0.18em]"
+          className="text-xs font-semibold uppercase tracking-[0.16em]"
           style={{ color: "var(--event-primary)" }}
         >
           Preview
         </p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight">
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
           Event film
         </h2>
       </div>
       <div
-        className="relative aspect-video overflow-hidden rounded-2xl border"
+        className="relative aspect-video overflow-hidden rounded-2xl border shadow-sm"
         style={{
-          borderColor: "color-mix(in srgb, var(--event-text) 12%, transparent)",
+          borderColor: "color-mix(in srgb, var(--event-text) 10%, transparent)",
           backgroundColor:
             "color-mix(in srgb, var(--event-primary) 8%, var(--event-background))",
         }}

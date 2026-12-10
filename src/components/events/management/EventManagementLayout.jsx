@@ -2,6 +2,7 @@ import {
   ArrowLeft,
   CalendarDays,
   ClipboardList,
+  PanelsTopLeft,
   Settings2,
   Ticket,
 } from "lucide-react";
@@ -22,6 +23,7 @@ const MANAGEMENT_SECTIONS = [
     icon: Settings2,
     to: "registration-settings",
   },
+  { label: "Landing page", icon: PanelsTopLeft, to: "landing-page" },
 ];
 
 export function EventManagementLayout() {
@@ -66,6 +68,8 @@ export function EventManagementLayout() {
     href:
       section.to === "overview"
         ? `/dashboard/events/${eventId}`
+        : section.to === "landing-page"
+          ? ROUTES.EVENT_LANDING_PAGE(eventId)
         : `/dashboard/events/${eventId}/manage/${section.to}`,
     active:
       section.to === "overview"

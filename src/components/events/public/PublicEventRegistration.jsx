@@ -23,7 +23,7 @@ function getRegistrationId(response) {
   );
 }
 
-export function PublicEventRegistration({ event, slug }) {
+export function PublicEventRegistration({ event, slug, isPreview = false }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const registrationMutation = useRegisterForEvent();
@@ -68,6 +68,7 @@ export function PublicEventRegistration({ event, slug }) {
     ]),
   );
   const canSubmit =
+    !isPreview &&
     registrationAvailable &&
     Boolean(selectedCategory) &&
     configurationErrors.length === 0;
@@ -89,6 +90,7 @@ export function PublicEventRegistration({ event, slug }) {
 
   async function handleSubmit(submitEvent) {
     submitEvent.preventDefault();
+    if (isPreview) return;
     if (registrationMutation.isPending) return;
 
     setSubmitted(true);
@@ -149,35 +151,44 @@ export function PublicEventRegistration({ event, slug }) {
   return (
     <section
       id="tickets"
-      className="border-y"
+      className="scroll-mt-20 border-y"
       style={{
         borderColor: "color-mix(in srgb, var(--event-text) 12%, transparent)",
         backgroundColor:
-          "color-mix(in srgb, var(--event-primary) 3%, var(--event-background))",
+          "color-mix(in srgb, var(--event-primary) 4%, var(--event-background))",
       }}
     >
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-          <div>
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <div className="grid gap-8 xl:grid-cols-[minmax(240px,0.72fr)_minmax(0,1.28fr)] xl:gap-14">
+          <div className="flex flex-col items-start">
             <p
-              className="text-xs font-semibold uppercase tracking-[0.18em]"
+              className="text-xs font-semibold uppercase tracking-[0.16em]"
               style={{ color: "var(--event-primary)" }}
             >
-              Tickets
+              Join the event
             </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight">
-              Save your place
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-[2rem]">
+              Make it part of your calendar
             </h2>
             <p className="mt-3 max-w-md text-sm leading-6 opacity-70">
-              Choose the ticket category that works for you. Availability is
-              updated by the event organizer.
+              Choose a ticket to reserve your place. Availability is managed by
+              the event organizer and may change as people register.
             </p>
-            <div className="mt-6">
+            <div className="mt-6 w-full">
               <RegistrationAvailability
                 registration={event.registration}
                 allSoldOut={allSoldOut}
                 hasCategories={categories.length > 0}
               />
+              {isPreview ? (
+                <Alert className="mt-4">
+                  <AlertTitle>Preview mode</AlertTitle>
+                  <AlertDescription>
+                    Registration controls are shown for review. No registration
+                    will be submitted from this preview.
+                  </AlertDescription>
+                </Alert>
+              ) : null}
             </div>
             {configurationErrors.map((message) => (
               <Alert key={message} className="mt-4" variant="destructive">
@@ -189,11 +200,19 @@ export function PublicEventRegistration({ event, slug }) {
 
           <div className="min-w-0">
             {generalError?.message && (
-              <Alert className="mb-4" variant="destructive">
+              <Alert className="mb-4 rounded-xl" variant="destructive">
                 <AlertTitle>Registration could not be completed</AlertTitle>
                 <AlertDescription>{generalError.message}</AlertDescription>
               </Alert>
             )}
+            <div className="mb-4 flex flex-col gap-1">
+              <h3 className="text-base font-semibold tracking-tight">
+                Choose a ticket
+              </h3>
+              <p className="text-sm opacity-65">
+                Select an available category to see its registration form.
+              </p>
+            </div>
             <TicketCategorySelector
               categories={categories}
               selectedId={selectedId}
@@ -223,9 +242,9 @@ export function PublicEventRegistration({ event, slug }) {
             {registrationAvailable &&
               !selectedCategory &&
               categories.length > 0 && (
-                <p className="mt-4 text-sm opacity-65">
-                  Select an available category to continue to the registration
-                  form.
+                <p className="mt-3 text-xs opacity-60">
+                  Your registration details will appear after you choose a
+                  category.
                 </p>
               )}
           </div>

@@ -1,3 +1,5 @@
+import { Check } from "lucide-react"
+import { cn } from "cn"
 import { Badge } from "../../ui/badge"
 
 function TicketCategoryCard({
@@ -13,15 +15,18 @@ function TicketCategoryCard({
   return (
     <button
       type="button"
-      className="flex h-full w-full flex-col gap-4 rounded-2xl border p-5 text-left transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-65 disabled:hover:translate-y-0"
+      className={cn(
+        "flex h-full w-full flex-col gap-4 rounded-xl border p-4 text-left transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 sm:p-5",
+        selected && "ring-1",
+      )}
       style={{
         borderColor: selected
           ? "var(--event-primary)"
           : "color-mix(in srgb, var(--event-text) 14%, transparent)",
         backgroundColor: selected
-          ? "color-mix(in srgb, var(--event-primary) 7%, var(--event-background))"
-          : "var(--event-background)",
-        boxShadow: selected ? "0 0 0 1px var(--event-primary)" : undefined,
+          ? "color-mix(in srgb, var(--event-primary) 6%, var(--event-background))"
+          : "color-mix(in srgb, var(--event-background) 98%, var(--event-primary))",
+        "--tw-ring-color": "var(--event-primary)",
       }}
       aria-pressed={selected}
       disabled={unavailable}
@@ -29,30 +34,51 @@ function TicketCategoryCard({
     >
       <span className="flex w-full items-start justify-between gap-3">
         <span className="min-w-0">
-          <span className="block text-base font-semibold">{category.name}</span>
+          <span className="block text-base font-semibold tracking-tight">
+            {category.name}
+          </span>
           {category.description && (
-            <span className="mt-1 block text-sm leading-5 opacity-70">
+            <span className="mt-1.5 block text-sm leading-5 opacity-70">
               {category.description}
             </span>
           )}
         </span>
-        {soldOut ? (
-          <Badge variant="secondary">Sold out</Badge>
-        ) : selected ? (
-          <Badge
-            variant="outline"
-            style={{
-              borderColor: "var(--event-primary)",
-              color: "var(--event-primary)",
-            }}
-          >
-            Selected
-          </Badge>
-        ) : null}
+        <span
+          aria-hidden="true"
+          className="flex size-5 shrink-0 items-center justify-center rounded-full border"
+          style={{
+            borderColor: selected
+              ? "var(--event-primary)"
+              : "color-mix(in srgb, var(--event-text) 22%, transparent)",
+            backgroundColor: selected ? "var(--event-primary)" : "transparent",
+            color: "var(--event-primary-foreground)",
+          }}
+        >
+          {selected && <Check className="size-3" />}
+        </span>
       </span>
-      <span className="mt-auto flex items-center justify-between border-t pt-3 text-sm">
-        <span className="opacity-65">Availability</span>
-        <span className="font-semibold">
+      <span
+        className="mt-auto flex items-center justify-between gap-2 border-t pt-3"
+        style={{
+          borderColor: "color-mix(in srgb, var(--event-text) 10%, transparent)",
+        }}
+      >
+        <Badge
+          variant={soldOut ? "secondary" : "outline"}
+          className="rounded-full text-xs"
+          style={
+            soldOut
+              ? undefined
+              : {
+                  borderColor:
+                    "color-mix(in srgb, var(--event-primary) 22%, transparent)",
+                  color: "var(--event-primary)",
+                }
+          }
+        >
+          {soldOut ? "Sold out" : "Available"}
+        </Badge>
+        <span className="text-right text-xs font-medium opacity-70">
           {remaining.toLocaleString()} remaining
         </span>
       </span>
@@ -69,7 +95,7 @@ export function TicketCategorySelector({
   if (!categories.length) {
     return (
       <div
-        className="rounded-2xl border border-dashed p-6 text-sm opacity-70"
+        className="rounded-xl border border-dashed p-5 text-sm opacity-70"
         style={{
           borderColor: "color-mix(in srgb, var(--event-text) 20%, transparent)",
         }}

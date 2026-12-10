@@ -9,6 +9,9 @@ export const QUERY_KEYS = {
     DETAIL: (id) => ["events", "detail", id],
     PUBLIC: (slug) => ["events", "public", slug],
   },
+  LANDING_PAGE: {
+    DETAIL: (eventId) => ["landing-page", eventId],
+  },
   REGISTRATIONS: {
     ALL: ["registrations"],
     BY_EVENT: (eventId) => ["registrations", "event", eventId],

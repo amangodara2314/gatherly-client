@@ -1,6 +1,6 @@
-import { Alert, AlertDescription, AlertTitle } from "../../ui/alert"
-import { Link } from "react-router-dom"
-import { ROUTES } from "../../../constants/appConstants"
+import { Alert, AlertDescription, AlertTitle } from "../../ui/alert";
+import { Link } from "react-router-dom";
+import { ROUTES } from "../../../constants/appConstants";
 
 const READINESS_GUIDANCE = [
   {
@@ -19,34 +19,33 @@ const READINESS_GUIDANCE = [
     matches: ["landingPage.hero.heading", "landingPage.heroHeading"],
     guidance: "Add a heading to the event landing page.",
   },
-]
+];
 
 function getProblems(error) {
-  const details = error?.details
-  if (Array.isArray(details?.details)) return details.details
-  if (Array.isArray(details)) return details
-  return []
+  const details = error?.details;
+  if (Array.isArray(details?.details)) return details.details;
+  if (Array.isArray(details)) return details;
+  return [];
 }
 
 function getGuidance(path) {
-  return READINESS_GUIDANCE.find((item) => item.matches.includes(path))
+  return READINESS_GUIDANCE.find((item) => item.matches.includes(path));
 }
 
 export function PublishingReadiness({ error, eventId }) {
-  if (!error) return null
+  if (!error) return null;
 
-  const problems = getProblems(error)
-  const isRestricted = error.status === 403
-  const title =
-    isRestricted
-      ? "Publishing is restricted"
-      : error.status === 409
-        ? "Event status could not be changed"
-        : error.status === 404
-          ? "Event is unavailable"
-          : problems.length
-            ? "Complete these items before publishing"
-            : "Publishing action failed"
+  const problems = getProblems(error);
+  const isRestricted = error.status === 403;
+  const title = isRestricted
+    ? "Publishing is restricted"
+    : error.status === 409
+      ? "Event status could not be changed"
+      : error.status === 404
+        ? "Event is unavailable"
+        : problems.length
+          ? "Complete these items before publishing"
+          : "Publishing action failed";
 
   return (
     <Alert variant="destructive">
@@ -59,7 +58,7 @@ export function PublishingReadiness({ error, eventId }) {
         {problems.length > 0 && (
           <ul className="flex list-disc flex-col gap-3 pl-5">
             {problems.map((problem, index) => {
-              const guidance = getGuidance(problem.path)
+              const guidance = getGuidance(problem.path);
               return (
                 <li key={`${problem.path || "readiness"}-${index}`}>
                   <p className="font-medium text-destructive">
@@ -71,7 +70,6 @@ export function PublishingReadiness({ error, eventId }) {
                       {guidance.getHref && (
                         <Link
                           to={guidance.getHref(eventId)}
-                          target="_blank"
                           rel="noreferrer"
                           className="font-medium underline underline-offset-4"
                         >
@@ -81,11 +79,11 @@ export function PublishingReadiness({ error, eventId }) {
                     </div>
                   )}
                 </li>
-              )
+              );
             })}
           </ul>
         )}
       </AlertDescription>
     </Alert>
-  )
+  );
 }

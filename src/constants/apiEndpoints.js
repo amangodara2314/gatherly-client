@@ -25,6 +25,15 @@ export const API_ENDPOINTS = {
     REGISTRATION_SETTINGS: (eventId) =>
       `/api/event/${eventId}/registration-settings`,
     REGISTRATION_FORM: (eventId) => `/api/event/${eventId}/form-fields`,
+    LANDING_PAGE: (eventId) => `/api/event/${eventId}/landing-page`,
+    LANDING_PAGE_THEME: (eventId) =>
+      `/api/event/${eventId}/landing-page/theme`,
+    LANDING_PAGE_SECTIONS: (eventId) =>
+      `/api/event/${eventId}/landing-page/sections`,
+    LANDING_PAGE_SECTION: (eventId, sectionId) =>
+      `/api/event/${eventId}/landing-page/sections/${sectionId}`,
+    LANDING_PAGE_IMAGES: (eventId) =>
+      `/api/event/${eventId}/landing-page/images`,
   },
   REGISTRATIONS: {
     BY_EVENT: (eventId) => `/api/event/${eventId}/registrations`,
