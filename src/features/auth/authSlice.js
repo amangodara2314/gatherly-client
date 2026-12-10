@@ -10,6 +10,11 @@ const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
+    sessionRestoreStarted(state, action) {
+      state.accessToken = action.payload.accessToken
+      state.user = null
+      state.isInitializing = true
+    },
     sessionRestored(state, action) {
       state.accessToken = action.payload.accessToken
       state.user = action.payload.user
@@ -28,6 +33,10 @@ const authSlice = createSlice({
   },
 })
 
-export const { loggedOut, sessionRestored, sessionRestoreFailed } =
-  authSlice.actions
+export const {
+  loggedOut,
+  sessionRestoreFailed,
+  sessionRestoreStarted,
+  sessionRestored,
+} = authSlice.actions
 export default authSlice.reducer

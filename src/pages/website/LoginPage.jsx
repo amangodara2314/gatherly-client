@@ -68,7 +68,7 @@ export function LoginPage() {
     try {
       const result = await loginMutation.mutateAsync({ email, password })
       const roleDestination =
-        result?.user?.role === USER_ROLES.ADMIN
+        result?.role === USER_ROLES.ADMIN
           ? ROUTES.ADMIN
           : ROUTES.DASHBOARD
       const redirectFrom = location.state?.from?.pathname

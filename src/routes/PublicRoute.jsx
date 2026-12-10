@@ -1,14 +1,9 @@
 import { Navigate, Outlet } from "react-router-dom"
-import { PageLoader } from "../components/shared/PageLoader"
 import { ROUTES, USER_ROLES } from "../constants/appConstants"
 import { useAuth } from "../hooks/auth/useAuth"
 
 export function PublicRoute() {
-  const { isAuthenticated, isInitializing, user } = useAuth()
-
-  if (isInitializing) {
-    return <PageLoader label="Checking session..." />
-  }
+  const { isAuthenticated, user } = useAuth()
 
   if (isAuthenticated) {
     const destination =

@@ -94,15 +94,21 @@ export const authService = {
     const accessToken = payload?.data?.accessToken ?? null;
     const sessionId = payload?.data?.sessionId ?? null;
 
-    if (accessToken) {
-      setAccessToken(accessToken);
+    const tokenPayload = decodeJwtPayload(accessToken);
+    if (
+      !accessToken ||
+      !tokenPayload?.userId ||
+      !Object.values(USER_ROLES).includes(tokenPayload.role)
+    ) {
+      throw new Error("Login response contains an invalid access token.");
     }
 
-    const session = await getCurrentUser();
+    setAccessToken(accessToken);
 
     return {
-      ...session,
+      accessToken,
       sessionId,
+      role: tokenPayload.role,
       message: payload?.message || "Login successful",
     };
   },
