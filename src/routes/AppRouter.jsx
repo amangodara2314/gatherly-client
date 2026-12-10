@@ -10,6 +10,7 @@ import { EventManagementLayout } from "../components/events/management/EventMana
 import { TicketCategoriesPage } from "../pages/organization/TicketCategoriesPage";
 import { RegistrationFormPage } from "../pages/organization/RegistrationFormPage";
 import { RegistrationSettingsPage } from "../pages/organization/RegistrationSettingsPage";
+import { EventRegistrationsPage } from "../pages/organization/EventRegistrationsPage";
 import { LandingPageEditorPage } from "../pages/organization/LandingPageEditorPage";
 import { HomePage } from "../pages/website/HomePage";
 import { LoginPage } from "../pages/website/LoginPage";
@@ -53,6 +54,10 @@ export function AppRouter() {
             <Route
               path="registration-settings"
               element={<RegistrationSettingsPage />}
+            />
+            <Route
+              path="registrations"
+              element={<EventRegistrationsPage />}
             />
             <Route
               path="landing-page"

@@ -26,6 +26,8 @@ export const ROUTES = {
     `/dashboard/events/${eventId}/manage/registration-form`,
   EVENT_REGISTRATION_SETTINGS: (eventId) =>
     `/dashboard/events/${eventId}/manage/registration-settings`,
+  EVENT_REGISTRATIONS: (eventId) =>
+    `/dashboard/events/${eventId}/manage/registrations`,
   EVENT_LANDING_PAGE: (eventId) =>
     `/dashboard/events/${eventId}/manage/landing-page`,
   ADMIN: "/admin",

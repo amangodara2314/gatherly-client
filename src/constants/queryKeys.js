@@ -14,7 +14,12 @@ export const QUERY_KEYS = {
   },
   REGISTRATIONS: {
     ALL: ["registrations"],
-    BY_EVENT: (eventId) => ["registrations", "event", eventId],
+    BY_EVENT: (eventId, filters = {}) => [
+      "registrations",
+      "event",
+      eventId,
+      filters,
+    ],
     DETAIL: (id) => ["registrations", "detail", id],
     PUBLIC_CONFIRMATION: (registrationId) => [
       "registrations",

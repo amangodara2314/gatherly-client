@@ -2,9 +2,15 @@ import { API_ENDPOINTS } from "../constants/apiEndpoints";
 import httpClient from "../config/axios";
 
 export const registrationService = {
-  async getEventRegistrations(eventId) {
+  async getEventRegistrations(eventId, filters = {}, { signal } = {}) {
+    const params = Object.fromEntries(
+      Object.entries(filters).filter(
+        ([, value]) => value !== undefined && value !== null && value !== "",
+      ),
+    );
     const response = await httpClient.get(
       API_ENDPOINTS.REGISTRATIONS.BY_EVENT(eventId),
+      { params, signal },
     );
     return response?.data ?? response;
   },

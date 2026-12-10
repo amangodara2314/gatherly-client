@@ -5,6 +5,7 @@ import {
   PanelsTopLeft,
   Settings2,
   Ticket,
+  UsersRound,
 } from "lucide-react";
 import { Link, Outlet, useLocation, useParams } from "react-router-dom";
 import { Alert, AlertDescription, AlertTitle } from "../../ui/alert";
@@ -16,6 +17,7 @@ import { useEvent } from "../../../hooks/events/useEvent";
 
 const MANAGEMENT_SECTIONS = [
   { label: "Event overview", icon: CalendarDays, to: "overview" },
+  { label: "Registrations", icon: UsersRound, to: "registrations" },
   { label: "Ticket categories", icon: Ticket, to: "tickets" },
   { label: "Registration form", icon: ClipboardList, to: "registration-form" },
   {
@@ -70,6 +72,8 @@ export function EventManagementLayout() {
         ? `/dashboard/events/${eventId}`
         : section.to === "landing-page"
           ? ROUTES.EVENT_LANDING_PAGE(eventId)
+          : section.to === "registrations"
+            ? ROUTES.EVENT_REGISTRATIONS(eventId)
         : `/dashboard/events/${eventId}/manage/${section.to}`,
     active:
       section.to === "overview"
